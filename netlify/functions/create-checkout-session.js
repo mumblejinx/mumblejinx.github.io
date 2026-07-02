@@ -9,6 +9,8 @@ const PRICE_IDS = {
   'selective-hearing': 'price_1TmReDEEmu8yWc6RNCLIFpMD',
   'daybroke':          'price_1TmRfnEEmu8yWc6Rs5ka4siW',
   'neon-mind':         'price_1TmRhaEEmu8yWc6RVHo1ZTP8',
+  'message':           'price_1TogZfEEmu8yWc6Rz46lElh0',
+  'audiophile':        'price_1TogbMEEmu8yWc6RjnM1ZRGs',
 };
 
 export const handler = async (event) => {

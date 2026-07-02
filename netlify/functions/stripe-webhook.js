@@ -12,6 +12,8 @@ const VALID_PIECE_IDS = new Set([
   'selective-hearing',
   'daybroke',
   'neon-mind',
+  'message',
+  'audiophile',
 ]);
 
 const INVENTORY_PATH = 'public/subsections/store-inventory.json';
