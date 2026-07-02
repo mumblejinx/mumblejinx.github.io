@@ -43,6 +43,8 @@ export default function App() {
           images: event.data.images,
           index: event.data.index
         });
+      } else if (event.data?.type === 'STRIPE_CHECKOUT' && event.data?.url) {
+        window.location.href = event.data.url;
       }
     };
 
