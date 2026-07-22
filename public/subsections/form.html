@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Form - About</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+        body {
+            background-color: black;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+
+        @keyframes bounce-scroll {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-scroll {
+            animation: bounce-scroll 2s infinite ease-in-out;
+        }
+
+        .h-dvh-safe { height: 100vh; height: 100dvh; }
+        .min-h-dvh-safe { min-height: 100vh; min-height: 100dvh; }
+    </style>
+</head>
+
+<body class="bg-black">
+
+<!-- DESKTOP -->
+<div class="hidden lg:flex h-dvh-safe w-full max-w-[1600px] mx-auto">
+
+    <!-- LEFT: IMAGE -->
+    <div class="w-[40%] h-full flex items-center justify-center bg-black">
+        <img
+            src="/subsections/form/form.jpg"
+            alt="Form"
+            class="max-w-[90%] max-h-[90%] object-contain"
+        />
+    </div>
+
+    <!-- RIGHT: SCROLLABLE TEXT -->
+    <div class="w-[60%] h-full overflow-y-auto pr-4">
+        <h1 id="desktop-title" class="text-[#8bc34a] text-4xl font-bold mb-6 uppercase tracking-tighter"></h1>
+        <div id="desktop-description" class="text-gray-300 text-lg leading-relaxed space-y-4 pb-20"></div>
+    </div>
+
+</div>
+
+<!-- MOBILE -->
+<div class="lg:hidden flex flex-col min-h-dvh-safe p-4 pb-24">
+
+    <!-- IMAGE ON TOP -->
+    <div class="w-full flex justify-center items-center p-4">
+        <img
+            src="/subsections/form/form.jpg"
+            alt="Form"
+            class="w-full max-w-md object-contain"
+        />
+    </div>
+
+    <!-- TEXT BELOW -->
+    <div class="mt-8 border-t border-gray-800 pt-8">
+        <h1 id="mobile-title" class="text-[#8bc34a] text-3xl font-bold mb-4 uppercase tracking-tighter"></h1>
+        <div id="mobile-description" class="text-gray-400 text-base leading-relaxed space-y-4"></div>
+    </div>
+
+    <div id="scroll-indicator" class="fixed bottom-4 left-6 z-40 pointer-events-none">
+        <div class="flex items-center gap-2 text-white font-bold text-xs tracking-widest animate-bounce-scroll">
+            <span>▼ SCROLL</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const title = "Form / フォーム";
+
+const description = `
+    <p>I am originally from a one-stoplight town in rural Michigan. I moved out at eighteen and haven't stopped yet — I've lived in St. Louis, Los Angeles, Seattle, Pittsburgh, South Carolina, the Netherlands, and Japan, and travelled through England, France, and Peru. I'm currently in Fukuoka. I'm still not entirely sure how I ended up so far from the small town I grew up in.</p>
+
+    <p>I started developing this style in 1997. The underlying idea came from how I was reading Michael Parkes — characters experiencing spiritual ecstasy inside a storybook world. I wanted that same tension but applied to my own visual vocabulary: cartoons, comics, OMNI magazine covers, anime, Van Gogh, Picasso, Modigliani all running together. And I wanted to try to capture what spiritual ecstasy actually is — which is a bliss, but also a horror. I was calling the work "Bubblegum Cubist Surrealism" before I had ever heard the term Pop Surrealism or seen anyone else working in that territory.</p>
+
+    <p>Thirty years later the style is still recognizably mine, but what drives it has shifted. I'm not chasing a concept anymore. I'm making art that is an emotional reflection of what's going on in my life — joy and grief living in the same frame, which is the most honest way I know how to talk about being alive. I think of the work now as Psychedelic Rhythm and Blues. That's the form of the work — how it came to look and feel the way it does. The process, how I actually make it, is its own thing.</p>
+
+    <p>The imagery that keeps returning — snowmen, boomboxes, clocks, keys, hearts, skulls — isn't symbolic in the code-breaking sense. It's open to your own interpretation. The encounter between the work and whoever is standing in front of it is the part I can't control, and it's the part I find most interesting. You bring your losses and associations to it. What you experience is the work in collision with your life. That collision is the point.</p>
+
+    <p>私はミシガンの、信号がひとつしかないような田舎町の出身です。十八歳で町を出て、それからずっと動き続けています。セントルイス、ロサンゼルス、シアトル、ピッツバーグ、サウスカロライナ、オランダ、そして日本に暮らし、イギリス、フランス、ペルーを旅してきました。今は福岡にいます。育った小さな町からこんなに遠くまで来てしまったことが、自分でもいまだに不思議です。</p>
+
+    <p>私がこのスタイルを作り始めたのは1997年です。その根底にある発想は、当時読んでいたマイケル・パークスの絵から来ています。物語の世界の中で、精神的な恍惚を体験している登場人物たち。私は同じ緊張感を、自分自身のビジュアル・ボキャブラリーで表現したいと思いました。カートゥーン、コミック、雑誌『OMNI』の表紙、アニメ、ゴッホ、ピカソ、モディリアーニ、それらすべてが混ざり合うようなものです。そして、精神的な恍惚とは実際に何なのか、それを捉えようとしました。それは至福であると同時に、恐怖でもあります。私はこの作品を「バブルガム・キュビスト・シュルレアリスム」と呼んでいました。まだ「ポップ・シュルレアリスム」という言葉を耳にする前、誰かが同じ領域で制作しているのを見る前のことです。</p>
+
+    <p>三十年が経った今も、そのスタイルは間違いなく私のものだとわかるものですが、それを動かしているものは変わりました。もうコンセプトを追いかけてはいません。今の私が作っているのは、自分の人生に起きていることの感情的な反映です。喜びと悲しみが同じ画面の中に共に在る。それが、生きているということについて私が語れる、いちばん正直な言い方です。今ではこの作品を「サイケデリック・リズム・アンド・ブルース」だと考えています。これが作品のフォーム（形）です。どのようにして今の見た目と感触になったのか、ということです。作品をどう作るかというプロセスは、また別のものです。</p>
+
+    <p>繰り返し現れるイメージ――雪だるま、ブームボックス、時計、鍵、ハート、ドクロ――は、暗号を解くような意味でのシンボルではありません。あなた自身の解釈に開かれています。作品と、その前に立つ人との間に起こる出会い。それは私にはコントロールできない部分であり、そして私がいちばん面白いと思う部分です。あなたは自分の喪失や連想を作品に持ち込みます。あなたが体験するのは、あなたの人生と衝突する作品なのです。その衝突こそが核心です。</p>
+`;
+
+function init() {
+    document.getElementById('desktop-title').innerText = title;
+    document.getElementById('mobile-title').innerText = title;
+    document.getElementById('desktop-description').innerHTML = description;
+    document.getElementById('mobile-description').innerHTML = description;
+}
+
+window.addEventListener('scroll', () => {
+    const indicator = document.getElementById('scroll-indicator');
+    if (indicator) indicator.style.opacity = window.scrollY > 100 ? '0' : '1';
+});
+
+window.onload = init;
+
+</script>
+
+</body>
+</html>

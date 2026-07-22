@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Process - About</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+        body {
+            background-color: black;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+
+        @keyframes bounce-scroll {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-scroll {
+            animation: bounce-scroll 2s infinite ease-in-out;
+        }
+
+        .h-dvh-safe { height: 100vh; height: 100dvh; }
+        .min-h-dvh-safe { min-height: 100vh; min-height: 100dvh; }
+    </style>
+</head>
+
+<body class="bg-black">
+
+<!-- DESKTOP -->
+<div class="hidden lg:flex h-dvh-safe w-full max-w-[1600px] mx-auto">
+
+    <!-- LEFT: IMAGE -->
+    <div class="w-[40%] h-full flex items-center justify-center bg-black">
+        <img
+            src="/subsections/process/process.jpg"
+            alt="Process"
+            class="max-w-[90%] max-h-[90%] object-contain"
+        />
+    </div>
+
+    <!-- RIGHT: SCROLLABLE TEXT -->
+    <div class="w-[60%] h-full overflow-y-auto pr-4">
+        <h1 id="desktop-title" class="text-[#8bc34a] text-4xl font-bold mb-6 uppercase tracking-tighter"></h1>
+        <div id="desktop-description" class="text-gray-300 text-lg leading-relaxed space-y-4 pb-20"></div>
+    </div>
+
+</div>
+
+<!-- MOBILE -->
+<div class="lg:hidden flex flex-col min-h-dvh-safe p-4 pb-24">
+
+    <!-- IMAGE ON TOP -->
+    <div class="w-full flex justify-center items-center p-4">
+        <img
+            src="/subsections/process/process.jpg"
+            alt="Process"
+            class="w-full max-w-md object-contain"
+        />
+    </div>
+
+    <!-- TEXT BELOW -->
+    <div class="mt-8 border-t border-gray-800 pt-8">
+        <h1 id="mobile-title" class="text-[#8bc34a] text-3xl font-bold mb-4 uppercase tracking-tighter"></h1>
+        <div id="mobile-description" class="text-gray-400 text-base leading-relaxed space-y-4"></div>
+    </div>
+
+    <div id="scroll-indicator" class="fixed bottom-4 left-6 z-40 pointer-events-none">
+        <div class="flex items-center gap-2 text-white font-bold text-xs tracking-widest animate-bounce-scroll">
+            <span>▼ SCROLL</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const title = "Process / プロセス";
+
+const description = `
+    <p>The process is relatively simple and something I just took to naturally. It's a cut up technique layering media and ideas I am drawn to on top of each other similar to a DJ selecting records for a set or a hip hop producer selecting loops to create a song. When working on visual art I draw from different visual languages and layer them together. Then I mix that visual style with my personal experience, dreams, and any ideas I'm interested in at the moment. Through this process I have been creating and exploring my visual language which is composed of personal symbols I've accumulated. Keys, apples, wells, doors, telephones, record players, bees, boomboxes, snowmen, I see them as symbols that have literally repeated through my life or point to experiences or feelings that have been repeating through my life.</p>
+
+    <p>In my visual work I only work from references directly when I think the piece calls for it — for the most part I study different visual languages and then work from memory. Memory is lossy, so what comes out is already a step away from where it came from. I chop it, layer it, and keep layering past the point where the sources are still legible.</p>
+
+    <p>After a while things surface that I can't trace to anything I put in. It isn't borrowed and it isn't quotation — it's just there, and it feels like me. When that happens I lean into it. And then I treat that new thing as more inherited material. I chop it up and run it again.</p>
+
+    <p>That loop is the whole practice, and it's why I like exploring different mediums. Burroughs's literary cut-up does the same thing collage does with paper. A jazz musician improvises new music, but the improvisation comes out of everything they've stored. When I make a street installation, I'm layering other artists' work with my own, and there my personal contribution isn't the point — the point is the emergent quality of all those voices seen together.</p>
+
+    <p>When I do a glitch remix of visual work, it is a chopping up of my own work. For me, when I create a remix of a work I don't see the remix as a derivative of an original. I see it as an expansion of the idea that the original work was pointing to.</p>
+
+    <p>The MumbleJinx comics run the same operation on story as well — a cast of characters, their own tangled history. The street documentation books photograph other people's work and public walls, and weave an echo of that comic story through them, so the record and the fiction layer into each other.</p>
+
+    <p>None of it is finished. That's the structure. The work keeps handing itself back to me changed, and I keep running it.</p>
+
+    <p class="text-gray-600">—</p>
+
+    <p>私の制作プロセスは比較的シンプルで、自然と身についたものです。惹かれるメディアやアイデアを重ねていくカットアップの手法で、DJがセットのためにレコードを選ぶこと、ヒップホップのプロデューサーが曲を作るためにループを選ぶことに近いものです。視覚作品を作るときは、さまざまなビジュアル・ランゲージ（視覚言語）から引き出し、それらを重ね合わせます。そしてそのビジュアルの様式に、自分の実体験や夢、その時々に関心を持っているアイデアを混ぜていきます。</p>
+
+    <p>このプロセスを通して、私は自分のビジュアル・ランゲージを作り、探り続けてきました。それは私が積み重ねてきた個人的なシンボルからできています。鍵、りんご、井戸、扉、電話、レコードプレーヤー、蜂、ブームボックス、雪だるま。これらは、私の人生の中で文字どおり繰り返し現れてきたもの、あるいは繰り返し続けてきた経験や感情を指し示すシンボルだと感じています。</p>
+
+    <p>視覚作品では、その作品に必要だと感じたときにだけ、直接リファレンスを見て描きます。ほとんどの場合は、さまざまなビジュアル・ランゲージを研究したうえで、記憶から描きます。記憶は不完全なので、出てくるものはすでに元のものから一歩離れたものになっています。それを切り刻み、重ね、元となったものが判別できなくなる地点を越えるまで重ね続けます。</p>
+
+    <p>しばらくすると、自分が入れたどの要素にもたどれないものが浮かび上がってきます。借りものでも引用でもなく、ただそこにあり、自分自身だと感じられるものです。そうなったとき、私はそれに身を委ねます。そしてその新しいものを、また受け継いだ素材として扱います。それを切り刻み、もう一度同じプロセスにかけるのです。</p>
+
+    <p>このループが制作のすべてであり、だからこそ私はさまざまなメディアを行き来することが好きなのです。バロウズの文学的なカットアップは、コラージュが紙で行うことと同じことをしています。ジャズミュージシャンは新しい音楽を即興で生み出しますが、その即興は自分の中に蓄えてきたすべてから生まれています。ストリート・インスタレーションを作るとき、私は他のアーティストの作品と自分の作品を重ねています。そこでは私個人の寄与が主役ではなく、さまざまな声が一つに重なって見えてくる、その創発的な質こそが主役なのです。</p>
+
+    <p>視覚作品のグリッチ・リミックスを作るときは、自分自身の作品を切り刻んでいます。私にとって、ある作品のリミックスを作ることは、それをオリジナルの派生物と見なすことではありません。オリジナルの作品が指し示していたアイデアを、さらに拡張するものだと考えています。</p>
+
+    <p>MumbleJinx（マンブルジンクス）のコミックも、物語という形で同じプロセスを走らせています。登場人物たちと、彼らの入り組んだ歴史があります。ストリートの記録集では、他の人々の作品や街の壁を撮影し、そこにあのコミックの物語の反響を織り込んでいます。記録とフィクションが互いに重なり合うのです。</p>
+
+    <p>どれも完成していません。それがこの制作の構造です。作品は姿を変えて私のもとへ返ってきて、私はそれをまた走らせ続けます。</p>
+`;
+
+function init() {
+    document.getElementById('desktop-title').innerText = title;
+    document.getElementById('mobile-title').innerText = title;
+    document.getElementById('desktop-description').innerHTML = description;
+    document.getElementById('mobile-description').innerHTML = description;
+}
+
+window.addEventListener('scroll', () => {
+    const indicator = document.getElementById('scroll-indicator');
+    if (indicator) indicator.style.opacity = window.scrollY > 100 ? '0' : '1';
+});
+
+window.onload = init;
+
+</script>
+
+</body>
+</html>

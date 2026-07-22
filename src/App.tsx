@@ -90,7 +90,7 @@ export default function App() {
     if (section === Section.WORK) {
       setSubsection(WorkSubsection.ANALOG);
     } else if (section === Section.ABOUT) {
-      setSubsection(AboutSubsection.WORD);
+      setSubsection(AboutSubsection.FORM);
     } else if (section === Section.SUPPORT) {
       setSubsection(SupportSubsection.STORE);
     } else {
@@ -386,16 +386,29 @@ export default function App() {
                     </div>
                   )}
                   {section === Section.ABOUT && (
-                    <div className="flex flex-wrap justify-center gap-2 lg:gap-8 w-full">
-                      {Object.values(AboutSubsection).map((sub) => (
-                        <button
-                          key={sub}
-                          onClick={() => handleSubsectionChange(sub)}
-                          className={`hover:opacity-70 transition-opacity ${subsection === sub ? 'ring-2 ring-[#8bc34a]' : ''}`}
-                        >
-                          <AssetImage src={`/${sub.toLowerCase()}.jpg`} fallback={sub} className="h-5 lg:h-8" />
-                        </button>
-                      ))}
+                    <div className="flex flex-col items-center gap-y-1 lg:flex-row lg:flex-wrap lg:justify-center lg:gap-8 w-full">
+                      <div className="flex justify-center gap-x-4 lg:contents">
+                        {Object.values(AboutSubsection).slice(0, 2).map((sub) => (
+                          <button
+                            key={sub}
+                            onClick={() => handleSubsectionChange(sub)}
+                            className={`hover:opacity-70 transition-opacity ${subsection === sub ? 'ring-2 ring-[#8bc34a]' : ''}`}
+                          >
+                            <AssetImage src={`/${sub.toLowerCase()}.jpg`} fallback={sub} className="h-5 lg:h-8" />
+                          </button>
+                        ))}
+                      </div>
+                      <div className="flex justify-center gap-x-4 lg:contents">
+                        {Object.values(AboutSubsection).slice(2, 4).map((sub) => (
+                          <button
+                            key={sub}
+                            onClick={() => handleSubsectionChange(sub)}
+                            className={`hover:opacity-70 transition-opacity ${subsection === sub ? 'ring-2 ring-[#8bc34a]' : ''}`}
+                          >
+                            <AssetImage src={`/${sub.toLowerCase()}.jpg`} fallback={sub} className="h-5 lg:h-8" />
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
                   {section === Section.SUPPORT && (

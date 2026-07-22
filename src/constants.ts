@@ -15,7 +15,8 @@ export enum WorkSubsection {
 }
 
 export enum AboutSubsection {
-  WORD = 'WORD',
+  FORM = 'FORM',
+  PROCESS = 'PROCESS',
   RUNDOWN = 'RUNDOWN',
   CONTACT = 'CONTACT',
 }
