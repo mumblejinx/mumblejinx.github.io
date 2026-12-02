@@ -18,7 +18,7 @@ import { OrientationLock } from './components/OrientationLock';
  * - /work.jpg, /about.jpg, /support.jpg (Top Menu)
  * - /computer_intro.jpg, /phone_intro.jpg (Intro Images)
  * - /drip-one.png, /drip-two.png, /drip-three.png (Drips)
- * - /analog.jpg, /digital.jpg, /mixed.jpg (Work Subsections)
+ * - /paint.jpg, /pencils.jpg, /street.jpg, /digital.jpg, /projects.jpg, /source.jpg (Work Subsections)
  * - /word.jpg, /rundown.jpg, /contact.jpg (About Subsections)
  */
 
@@ -88,7 +88,7 @@ export default function App() {
   // Reset subsection when section changes
   useEffect(() => {
     if (section === Section.WORK) {
-      setSubsection(WorkSubsection.ANALOG);
+      setSubsection(WorkSubsection.PAINT);
     } else if (section === Section.ABOUT) {
       setSubsection(AboutSubsection.FORM);
     } else if (section === Section.SUPPORT) {

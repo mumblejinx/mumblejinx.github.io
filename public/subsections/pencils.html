@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Analog - Work</title>
+    <title>Pencils - Work</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -87,7 +87,7 @@
 
 <script>
 
-const title = "ANALOG / アナログ";
+const title = "PENCILS / 色鉛筆";
 
 const description = `
     <p>I learned to draw by copying — Walter Lantz instruction books, Marvel comics, replicating the work I liked in black and white. I had decided not to work in color in the beginning, I thought I needed to master black and white first. I didn’t consider what I was doing real art at that time, and I didn’t think I was going to become what I understood a real artist to be. My working theory then was that real artists drew from imagination, without references. I couldn’t do that, and I didn’t think I ever would.</p>
@@ -152,10 +152,12 @@ function init() {
         thumbDiv.onclick = () => openLightbox(index);
 
         const image = document.createElement('img');
-        image.src = img.thumb;
-
         image.classList.add("thumb-img");
-        image.onload = () => image.classList.add("visible");
+        const reveal = () => image.classList.add("visible");
+        image.onload = reveal;
+        image.onerror = reveal;
+        image.src = img.thumb;
+        if (image.complete) reveal();
 
         image.className += " w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100";
         image.referrerPolicy = "no-referrer";
@@ -177,10 +179,12 @@ function init() {
         container.className = "w-full bg-gray-900 overflow-hidden";
 
         const image = document.createElement('img');
-        image.src = img.full;
-
         image.classList.add("thumb-img");
-        image.onload = () => image.classList.add("visible");
+        const reveal = () => image.classList.add("visible");
+        image.onload = reveal;
+        image.onerror = reveal;
+        image.src = img.full;
+        if (image.complete) reveal();
 
         image.className += " w-full h-auto block";
         image.referrerPolicy = "no-referrer";

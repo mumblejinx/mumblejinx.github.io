@@ -6,11 +6,11 @@ export enum Section {
 }
 
 export enum WorkSubsection {
-  ANALOG = 'ANALOG',
+  PAINT = 'PAINT',
+  PENCILS = 'PENCILS',
+  STREET = 'STREET',
   DIGITAL = 'DIGITAL',
   PROJECTS = 'PROJECTS',
-  STREET = 'STREET',
-  MEANDER = 'MEANDER',
   SOURCE = 'SOURCE',
 }
 

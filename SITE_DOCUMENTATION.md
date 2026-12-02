@@ -57,11 +57,11 @@ mumblejinx-github/
     ├── computer_intro.jpg            # Intro image shown on desktop
     ├── phone_intro.jpg               # Intro image shown on mobile
     ├── drip-one.png, drip-two.png, drip-three.png  # Animated drip decorations
-    ├── analog.jpg, digital.jpg, street.jpg          # Work subsection buttons
-    ├── projects.jpg, meander.jpg, source.jpg         # Work subsection buttons
+    ├── paint.jpg, pencils.jpg, street.jpg           # Work subsection buttons
+    ├── digital.jpg, projects.jpg, source.jpg         # Work subsection buttons
     ├── word.jpg, rundown.jpg, contact.jpg            # About subsection buttons
     └── subsections/
-        ├── analog.html
+        ├── paint.html, pencils.html
         ├── digital.html
         ├── street.html
         ├── projects.html
@@ -70,7 +70,8 @@ mumblejinx-github/
         ├── word.html
         ├── contact.html
         ├── support.html
-        ├── analog/        # analog thumbnail + full images
+        ├── analog/        # pencils gallery images (folder name kept)
+        ├── paint/         # paint gallery: paint_thumb (300×400) + paint_full (1010 px)
         ├── digital/       # digital thumbnail + full images
         ├── street/        # street thumbnail + full images
         └── projects/
@@ -99,11 +100,11 @@ export enum Section {
 }
 
 export enum WorkSubsection {
-  ANALOG = 'ANALOG',
+  PAINT = 'PAINT',
+  PENCILS = 'PENCILS',
   DIGITAL = 'DIGITAL',
   PROJECTS = 'PROJECTS',
   STREET = 'STREET',
-  MEANDER = 'MEANDER',
   SOURCE = 'SOURCE',
 }
 
@@ -174,13 +175,13 @@ Fixed `absolute` header at top of screen:
 Always visible at bottom of screen (`z-50`). Black background.
 - On INTRO: shows nothing (empty bar)
 - On WORK: shows 6 subsection buttons in 2 rows on mobile, 1 row on desktop:
-  - Row 1: ANALOG, DIGITAL, PROJECTS
-  - Row 2: STREET, MEANDER, SOURCE
+  - Row 1: PAINT, PENCILS, STREET
+  - Row 2: DIGITAL, PROJECTS, SOURCE
   - Active subsection gets `ring-2 ring-[#8bc34a]` highlight
 - On ABOUT: shows 3 subsection buttons: WORD, RUNDOWN, CONTACT
 - On SUPPORT: shows nothing (the iframe fills the content area)
 
-Each button uses `AssetImage` — shows image (`/analog.jpg` etc.) or text fallback.
+Each button uses `AssetImage` — shows image (`/paint.jpg` etc.) or text fallback.
 
 ### 2.8 Subsection Loading
 
@@ -193,7 +194,7 @@ const getSubsectionFile = () => {
 };
 ```
 
-URLs map to: `/subsections/analog.html`, `/subsections/word.html`, etc.
+URLs map to: `/subsections/paint.html`, `/subsections/word.html`, etc.
 
 **Section defaults on first activation:**
 - WORK → ANALOG

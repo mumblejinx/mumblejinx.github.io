@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Paint - Work</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        body {
+            background-color: black;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+
+        @keyframes bounce-scroll {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-scroll {
+            animation: bounce-scroll 2s infinite ease-in-out;
+        }
+
+        /* FADE-IN SYSTEM */
+        .thumb-img {
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .thumb-img.visible {
+            opacity: 1;
+        }
+
+        .h-dvh-safe { height: 100vh; height: 100dvh; }
+        .min-h-dvh-safe { min-height: 100vh; min-height: 100dvh; }
+    </style>
+</head>
+
+<body class="bg-black">
+
+<!-- DESKTOP -->
+<div id="desktop-layout" class="hidden lg:flex flex-row p-8 pb-0 gap-8 h-dvh-safe max-w-[1600px] mx-auto w-full">
+
+    <!-- FIXED IMAGE GRID -->
+    <div class="w-3/5 h-full flex items-center justify-center">
+        <div id="thumbnail-grid" class="grid grid-cols-9 gap-2 w-full max-w-fit"></div>
+    </div>
+
+    <!-- SCROLLABLE TEXT -->
+    <div class="w-2/5 h-full overflow-y-auto pr-4">
+        <h1 id="desktop-title" class="text-[#8bc34a] text-4xl font-bold mb-6 uppercase tracking-tighter"></h1>
+
+        <div id="desktop-description"
+             class="text-gray-300 text-lg leading-relaxed space-y-4 pb-20">
+        </div>
+    </div>
+
+</div>
+
+<!-- MOBILE -->
+<div id="mobile-layout" class="lg:hidden flex flex-col min-h-dvh-safe p-4 pb-24">
+
+    <div id="mobile-image-stack" class="flex flex-col gap-4 mb-12"></div>
+
+    <div class="mt-8 border-t border-gray-800 pt-8">
+        <h1 id="mobile-title" class="text-[#8bc34a] text-3xl font-bold mb-4 uppercase tracking-tighter"></h1>
+        <div id="mobile-description" class="text-gray-400 text-base leading-relaxed space-y-4"></div>
+    </div>
+
+    <div id="scroll-indicator" class="fixed bottom-4 left-6 z-40 pointer-events-none">
+        <div class="flex items-center gap-2 text-white font-bold text-xs tracking-widest animate-bounce-scroll">
+            <span>▼ SCROLL</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const title = "PAINT / 水彩";
+
+const description = `
+    <p>Watercolor is where most of my work has gone for the last five years. Part of the draw was speed: watercolor is a lot faster than color pencil, and I wanted a way to work faster.</p>
+
+    <p>I paint on USPS Priority Mail labels — the same Label 228 stickers that sticker artists have used as a free canvas for decades. I use them because they're part of the sticker art community I belong to. To me that community makes modern folk art: art for the people, by the people. The label carries its history with it: it was made for shipping, adopted by graffiti writers, and now it's a painting ground.</p>
+
+    <p>The process is slow and layered. Pencil sketch, then waterproof ink, then several separate watercolor sessions, building the color up a wash at a time. After that come markers and Posca acrylic, and finally a clear matte spray. Even with all those layers, a small watercolor comes together much faster than a color pencil piece. Working small is also fun: it lets me experiment quickly with one or two ideas instead of committing everything to one large piece.</p>
+
+    <p>Much of this work features MumbleJinx — the persona I created in the 2000s for a larger project combining gallery art, comics, street art and DJing. In the watercolors, MumbleJinx is how I explore graffiti culture as folk art.</p>
+	<p>ここ5年ほど、私の制作の中心は水彩画です。そのきっかけの一つはスピードでした。水彩は色鉛筆よりずっと早く描けるので、もっと速いペースで制作できる方法を求めていたのです。</p>
+
+	<p>私はUSPS（アメリカ郵便公社）のプライオリティ・メール用ラベルに描いています。ステッカーアーティストたちが何十年も前から無料のキャンバスとして使ってきた、「Label 228」と呼ばれるステッカーです。このラベルを使うのは、それが私の属するステッカーアートのコミュニティの一部だからです。私にとって、このコミュニティが生み出しているのは現代のフォークアート、つまり人々による、人々のためのアートです。ラベルはそれ自体の歴史も背負っています。もともとは郵便のために作られ、グラフィティライターたちに使われるようになり、今では絵を描くための支持体になっています。</p>
+
+	<p>制作の工程は、時間をかけて層を重ねていくものです。鉛筆で下描きをし、耐水性のインクで線を描き、何度かに分けて水彩を塗り重ねて、少しずつ色を作っていきます。その後、マーカーとポスカ（アクリル）を加え、最後にマットの透明スプレーで仕上げます。これだけ工程を重ねても、小さな水彩作品は色鉛筆の作品よりずっと早く仕上がります。小さなサイズで描くのも楽しいものです。一つの大きな作品にすべてを注ぎ込むのではなく、一つか二つのアイデアを素早く試すことができるからです。</p>
+
+	<p>これらの作品の多くには、MumbleJinx（マンブルジンクス）が登場します。2000年代に、ギャラリーアート、コミック、ストリートアート、DJを組み合わせた大きなプロジェクトのために生み出した、私のペルソナです。水彩作品では、MumbleJinxを通して、フォークアートとしてのグラフィティ文化を探っています。</p>
+
+`;
+
+const images = [
+    { thumb: '/subsections/paint/paint_thumb/paint-0.jpg', full: '/subsections/paint/paint_full/paint-0.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-1.jpg', full: '/subsections/paint/paint_full/paint-1.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-2.jpg', full: '/subsections/paint/paint_full/paint-2.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-3.jpg', full: '/subsections/paint/paint_full/paint-3.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-4.jpg', full: '/subsections/paint/paint_full/paint-4.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-5.jpg', full: '/subsections/paint/paint_full/paint-5.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-6.jpg', full: '/subsections/paint/paint_full/paint-6.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-7.jpg', full: '/subsections/paint/paint_full/paint-7.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-8.jpg', full: '/subsections/paint/paint_full/paint-8.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-9.jpg', full: '/subsections/paint/paint_full/paint-9.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-10.jpg', full: '/subsections/paint/paint_full/paint-10.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-11.jpg', full: '/subsections/paint/paint_full/paint-11.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-12.jpg', full: '/subsections/paint/paint_full/paint-12.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-13.jpg', full: '/subsections/paint/paint_full/paint-13.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-14.jpg', full: '/subsections/paint/paint_full/paint-14.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-15.jpg', full: '/subsections/paint/paint_full/paint-15.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-16.jpg', full: '/subsections/paint/paint_full/paint-16.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-17.jpg', full: '/subsections/paint/paint_full/paint-17.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-18.jpg', full: '/subsections/paint/paint_full/paint-18.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-19.jpg', full: '/subsections/paint/paint_full/paint-19.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+    { thumb: '/subsections/paint/paint_thumb/paint-20.jpg', full: '/subsections/paint/paint_full/paint-20.jpg', name: '', description: 'Watercolor, Posca and marker on four USPS stickers' },
+];
+
+function init() {
+
+    document.getElementById('desktop-title').innerText = title;
+    document.getElementById('mobile-title').innerText = title;
+
+    document.getElementById('desktop-description').innerHTML = description;
+    document.getElementById('mobile-description').innerHTML = description;
+
+    const grid = document.getElementById('thumbnail-grid');
+
+    images.forEach((img, index) => {
+
+        if (index % 7 === 0) {
+            const emptyStart = document.createElement('div');
+            emptyStart.className = "aspect-[3/4]";
+            grid.appendChild(emptyStart);
+        }
+
+        const thumbDiv = document.createElement('div');
+        thumbDiv.className = "aspect-[3/4] bg-gray-900 cursor-pointer overflow-hidden group border border-transparent hover:border-[#8bc34a]";
+        thumbDiv.onclick = () => openLightbox(index);
+
+        const image = document.createElement('img');
+        image.classList.add("thumb-img");
+        const reveal = () => image.classList.add("visible");
+        image.onload = reveal;
+        image.onerror = reveal;
+        image.src = img.thumb;
+        if (image.complete) reveal();
+
+        image.className += " w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100";
+        image.referrerPolicy = "no-referrer";
+
+        thumbDiv.appendChild(image);
+        grid.appendChild(thumbDiv);
+
+        if (index % 7 === 6 || index === images.length - 1) {
+            const emptyEnd = document.createElement('div');
+            emptyEnd.className = "aspect-[3/4]";
+            grid.appendChild(emptyEnd);
+        }
+    });
+
+    const stack = document.getElementById('mobile-image-stack');
+
+    images.forEach((img) => {
+        const container = document.createElement('div');
+        container.className = "w-full bg-gray-900 overflow-hidden";
+
+        const image = document.createElement('img');
+        image.classList.add("thumb-img");
+        const reveal = () => image.classList.add("visible");
+        image.onload = reveal;
+        image.onerror = reveal;
+        image.src = img.full;
+        if (image.complete) reveal();
+
+        image.className += " w-full h-auto block";
+        image.referrerPolicy = "no-referrer";
+
+        container.appendChild(image);
+        stack.appendChild(container);
+    });
+
+    window.addEventListener('scroll', () => {
+        const indicator = document.getElementById('scroll-indicator');
+        indicator.style.opacity = window.scrollY > 100 ? '0' : '1';
+    });
+}
+
+function openLightbox(index) {
+    window.parent.postMessage({
+        type: 'OPEN_LIGHTBOX',
+        images: images,
+        index: index
+    }, '*');
+}
+
+window.onload = init;
+
+</script>
+
+</body>
+</html>
