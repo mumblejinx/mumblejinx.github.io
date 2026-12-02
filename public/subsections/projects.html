@@ -525,7 +525,7 @@ function updateDesktop() {
     document.getElementById("description").innerHTML = project.description;
 
     const counter = document.getElementById("counter");
-    counter.innerText = project.id === 0 ? "OVERVIEW" : `${project.id} / 10`;
+    counter.innerText = project.id === 0 ? "OVERVIEW" : `${project.id} / ${projects.length - 1}`;
 
     const img = document.getElementById("project-img");
 
