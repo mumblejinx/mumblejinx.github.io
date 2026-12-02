@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Original paint scans kept locally, not deployed
+public/subsections/paint/*.png
+public/subsections/paint/thumbs/
